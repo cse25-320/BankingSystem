@@ -20,7 +20,6 @@ public class Bank {
     }
 
     // Customer
-
     public Customer registerCustomer(String firstName, String surname, String address) {
         Customer customer = new Customer(firstName, surname, address);
         customers.add(customer);
@@ -59,7 +58,6 @@ public class Bank {
     }
 
     // opening accounts for customer
-
     public SavingsAccount openSavingsAccount(Customer customer, double openingDeposit)
             throws BankingException {
         requireRegistered(customer);
@@ -86,7 +84,6 @@ public class Bank {
     }
 
     // monthly interesr
-
     public int payMonthlyInterest() throws BankingException {
         int paid = 0;
         for (Customer customer : customers) {
