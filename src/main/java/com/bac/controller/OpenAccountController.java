@@ -68,11 +68,11 @@ public class OpenAccountController {
                     return;
                 }
             }
-            accountDAO.insert(account); // save to the database
+            accountDAO.insert(account);
             view.showSuccess(accountType + " account opened. Account number: " + account.getAccountNumber());
             view.clearFields();
         } catch (BankingException e) {
-            // The model's rules (minimum deposit, employer required...) produce these messages
+            // The model's rules 
             view.showError(e.getMessage());
         } catch (SQLException e) {
             view.showError("Could not save to the database: " + e.getMessage());
