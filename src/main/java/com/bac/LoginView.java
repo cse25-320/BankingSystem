@@ -41,7 +41,7 @@ public class LoginView extends VBox {
         getChildren().addAll(title, subtitle, usernameField, passwordField, loginButton, messageLabel);
     }
 
-    // controller reads...
+    // controller reads
     public String getUsername() {
         return usernameField.getText().trim();
     }
@@ -50,7 +50,7 @@ public class LoginView extends VBox {
         return passwordField.getText();
     }
 
-    // controller tells screen to...
+    // controller tells screen to
     public void setOnLoginAction(EventHandler<ActionEvent> handler) {
         loginButton.setOnAction(handler);
     }
