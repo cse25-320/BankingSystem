@@ -13,7 +13,7 @@ import java.util.List;
 
 public class TransactionDAO {
 
-    // CREATE: save one transaction against an account
+    // CREATE
     public void insert(String accountNumber, Transaction transaction) throws SQLException {
         String sql = "INSERT INTO transactions (account_number, transaction_type, amount, "
                 + "balance_after, description, transaction_time) VALUES (?, ?, ?, ?, ?, ?)";
@@ -29,7 +29,7 @@ public class TransactionDAO {
         }
     }
 
-    // READ: an account's history, oldest first
+    // READ
     public List<Transaction> findByAccount(String accountNumber) throws SQLException {
         String sql = "SELECT * FROM transactions WHERE account_number = ? ORDER BY transaction_id";
         List<Transaction> transactions = new ArrayList<>();
@@ -63,7 +63,7 @@ public class TransactionDAO {
         }
     }
 
-    // DELETE: remove all of an account's history
+    // DELETE, remove all of an account's history
     public void deleteByAccount(String accountNumber) throws SQLException {
         String sql = "DELETE FROM transactions WHERE account_number = ?";
         try (Connection connection = DatabaseManager.getConnection();
