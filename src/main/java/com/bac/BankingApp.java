@@ -30,7 +30,7 @@ public class BankingApp extends Application {
         AccountDAO accountDAO = new AccountDAO();
         try {
             for (Customer customer : customerDAO.findAll()) {
-                accountDAO.findByCustomer(customer); // attaches the accounts to the customer
+                accountDAO.findByCustomer(customer);
                 bank.addExistingCustomer(customer);
             }
         } catch (SQLException e) {
