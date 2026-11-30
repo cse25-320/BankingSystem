@@ -32,7 +32,7 @@ public class MainMenuController {
         try {
             int paid = bank.payMonthlyInterest();
 
-            // Save the interest and new balance of every account that earns interest
+            // Saves interest and new balance of every account that earns interest
             for (Customer customer : bank.getCustomers()) {
                 for (Account account : customer.getAccounts()) {
                     if (account instanceof InterestBearing) {
