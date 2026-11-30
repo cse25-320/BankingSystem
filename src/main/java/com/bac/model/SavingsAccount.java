@@ -26,7 +26,7 @@ public class SavingsAccount extends Account implements InterestBearing {
         super(accountNumber, owner, branch, dateOpened, balance, history);
     }
 
-    // OVERRIDING: savings accounts never allow withdrawals
+    // OVERRIDING
     @Override
     public void withdraw(double amount) throws BankingException {
         throw new WithdrawalNotAllowedException("Withdrawals are not allowed from a Savings account");
