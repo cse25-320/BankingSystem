@@ -12,7 +12,6 @@ import java.util.Optional;
 
 public class CustomerDAO {
 
-    // CREATE
     public void insert(Customer customer) throws SQLException {
         String sql = "INSERT INTO customers (customer_id, first_name, surname, address) VALUES (?, ?, ?, ?)";
         try (Connection connection = DatabaseManager.getConnection();
@@ -25,7 +24,6 @@ public class CustomerDAO {
         }
     }
 
-    // READ one
     public Optional<Customer> findById(String customerId) throws SQLException {
         String sql = "SELECT * FROM customers WHERE customer_id = ?";
         try (Connection connection = DatabaseManager.getConnection();
@@ -40,7 +38,6 @@ public class CustomerDAO {
         }
     }
 
-    // READ all
     public List<Customer> findAll() throws SQLException {
         String sql = "SELECT * FROM customers ORDER BY customer_id";
         List<Customer> customers = new ArrayList<>();
@@ -67,7 +64,7 @@ public class CustomerDAO {
         }
     }
 
-    // DELETE (a customer who still has accounts cannot be deleted: the foreign key blocks it)
+    // DELETE
     public void delete(String customerId) throws SQLException {
         String sql = "DELETE FROM customers WHERE customer_id = ?";
         try (Connection connection = DatabaseManager.getConnection();
@@ -77,7 +74,7 @@ public class CustomerDAO {
         }
     }
 
-    // Turns one database row into a Customer object (using the restore constructor)
+    // Turns one database row into a Customer object 
     private Customer fromRow(ResultSet row) throws SQLException {
         return new Customer(
                 row.getString("customer_id"),
