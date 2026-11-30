@@ -26,7 +26,7 @@ public class SampleData {
 
         Bank bank = new Bank("Bank Gaborone", "Gaborone Main");
 
-        // ----- 10 customers -----
+        //10 customers
         Customer[] c = {
                 bank.registerCustomer("Kabo", "Mokgosi", "Plot 1021, Block 8, Gaborone"),
                 bank.registerCustomer("Neo", "Sebina", "Plot 455, Phakalane, Gaborone"),
@@ -40,13 +40,13 @@ public class SampleData {
                 bank.registerCustomer("Mpho", "Tau", "Plot 205, Palapye")
         };
 
-        // ----- a Savings account for everyone (10) -----
+        //a Savings account for everyone 
         double[] savingsDeposits = {1500, 2500, 800, 4000, 1200, 3000, 950, 5000, 2200, 700};
         for (int i = 0; i < c.length; i++) {
             bank.openSavingsAccount(c[i], savingsDeposits[i]).deposit(250.00, "Top-up");
         }
 
-        // ----- 4 Cheque accounts (employer details required) -----
+        //4 Cheque accounts
         ChequeAccount ch0 = bank.openChequeAccount(c[0], 0, "Botswana Telecom", "Main Mall, Gaborone");
         ch0.deposit(8500.00, "Salary - November");
         ch0.withdraw(1200.00);
@@ -63,7 +63,7 @@ public class SampleData {
         ch7.deposit(9500.00, "Salary - November");
         ch7.withdraw(2000.00);
 
-        // ----- 3 Investment accounts (minimum BWP 500) -----
+        //3 Investment accounts (minimum BWP 500)
         InvestmentAccount inv1 = bank.openInvestmentAccount(c[1], 5000.00);
         inv1.withdraw(500.00);
 
@@ -73,10 +73,10 @@ public class SampleData {
         InvestmentAccount inv6 = bank.openInvestmentAccount(c[6], 2500.00);
         inv6.withdraw(300.00);
 
-        // ----- one month of interest (Savings and Investment only) -----
+        //one month of interest (Savings and Investment only)
         bank.payMonthlyInterest();
 
-        // ----- save everything to the database -----
+        //save everything to the database
         int accountCount = 0;
         int transactionCount = 0;
         for (Customer customer : bank.getCustomers()) {
