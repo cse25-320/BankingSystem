@@ -22,7 +22,7 @@ public class AccountDAO {
     private final TransactionDAO transactionDAO = new TransactionDAO();
     private final CustomerDAO customerDAO = new CustomerDAO();
 
-    // CREATE: saves the account row and any transactions it already has (e.g. the opening deposit)
+    // CREATE: saves the account row and any transactions it already has 
     public void insert(Account account) throws SQLException {
         String sql = "INSERT INTO accounts (account_number, customer_id, account_type, branch, "
                 + "date_opened, balance, employer_name, employer_address) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
@@ -48,7 +48,7 @@ public class AccountDAO {
         }
     }
 
-    // READ one: rebuilds the account together with its owner and history
+    // Reads and rebuilds the account together with its owner and history
     public Optional<Account> findByNumber(String accountNumber) throws SQLException {
         String sql = "SELECT * FROM accounts WHERE account_number = ?";
         try (Connection connection = DatabaseManager.getConnection();
@@ -67,7 +67,7 @@ public class AccountDAO {
         }
     }
 
-    // READ many: all accounts of one customer (they get attached to that customer object)
+    // Read all accounts of one customer (they get attached to that customer object)
     public List<Account> findByCustomer(Customer owner) throws SQLException {
         String sql = "SELECT * FROM accounts WHERE customer_id = ? ORDER BY account_number";
         List<Account> accounts = new ArrayList<>();
@@ -95,7 +95,6 @@ public class AccountDAO {
     }
 
     // Saves any transactions not yet in the database, then the new balance.
-// Call it after a deposit, withdrawal or interest payment.
     public void saveChanges(Account account) throws SQLException {
         int alreadySaved = transactionDAO.countByAccount(account.getAccountNumber());
         List<Transaction> history = account.getTransactions();
@@ -105,7 +104,7 @@ public class AccountDAO {
         updateBalance(account);
     }
 
-    // DELETE: history first (foreign key), then the account itself
+    // DELETE: history first, then the account itself
     public void delete(String accountNumber) throws SQLException {
         transactionDAO.deleteByAccount(accountNumber);
         String sql = "DELETE FROM accounts WHERE account_number = ?";
@@ -116,7 +115,7 @@ public class AccountDAO {
         }
     }
 
-    // Turns one row into the right kind of account (using the restore constructors)
+    // Turns one row into the right kind of account 
     private Account fromRow(ResultSet row, Customer owner) throws SQLException {
         String number = row.getString("account_number");
         String type = row.getString("account_type");
