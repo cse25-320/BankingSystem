@@ -10,7 +10,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-// Switches between screens. Each screen is created together with its controller.
 public class Navigator {
 
     private final Stage stage;
