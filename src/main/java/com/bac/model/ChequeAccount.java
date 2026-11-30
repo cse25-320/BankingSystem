@@ -12,7 +12,7 @@ public class ChequeAccount extends Account {
 
     public ChequeAccount(Customer owner, String branch, double openingDeposit,
                          String employerName, String employerAddress) throws BankingException {
-        // Employment check runs BEFORE the parent constructor
+       
         super(owner, branch, requireEmployment(openingDeposit, employerName, employerAddress));
         this.employerName = employerName.trim();
         this.employerAddress = employerAddress.trim();
