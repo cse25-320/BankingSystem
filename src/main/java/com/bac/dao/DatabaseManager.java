@@ -10,7 +10,7 @@ import java.sql.Statement;
 
 public class DatabaseManager {
 
-    // File-based H2 database: the data survives when the program closes
+    // File-based H2 database
     private static final String URL = "jdbc:h2:./data/bankdb";
     private static final String USER = "sa";
     private static final String PASSWORD = "";
