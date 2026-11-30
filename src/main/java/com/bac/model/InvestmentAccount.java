@@ -12,7 +12,7 @@ public class InvestmentAccount extends Account implements InterestBearing {
     public static final double MINIMUM_OPENING_DEPOSIT = 500.00;
 
     public InvestmentAccount(Customer owner, String branch, double openingDeposit) throws BankingException {
-        // The check runs BEFORE the parent constructor, so a bad account is never created
+    
         super(owner, branch, requireMinimumDeposit(openingDeposit));
     }
 
@@ -31,7 +31,7 @@ public class InvestmentAccount extends Account implements InterestBearing {
         return openingDeposit;
     }
 
-    // OVERRIDING: withdrawals are allowed here
+    // OVERRIDING
     @Override
     public void withdraw(double amount) throws BankingException {
         debit(amount, "Cash withdrawal");
