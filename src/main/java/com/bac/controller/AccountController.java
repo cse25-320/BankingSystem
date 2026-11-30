@@ -20,7 +20,7 @@ public class AccountController {
     private final AccountView view;
     private final Bank bank;
     private final AccountDAO accountDAO = new AccountDAO();
-    private Account currentAccount; // the account currently on screen
+    private Account currentAccount; 
 
     public AccountController(AccountView view, Navigator navigator, Bank bank) {
         this.view = view;
@@ -59,7 +59,7 @@ public class AccountController {
         }
         try {
             currentAccount.deposit(amount);
-            accountDAO.saveChanges(currentAccount); // save to the database
+            accountDAO.saveChanges(currentAccount); 
             view.showSuccess("Deposit successful");
             view.clearAmount();
             refreshScreen();
@@ -77,12 +77,11 @@ public class AccountController {
         }
         try {
             currentAccount.withdraw(amount);
-            accountDAO.saveChanges(currentAccount); // save to the database
+            accountDAO.saveChanges(currentAccount); 
             view.showSuccess("Withdrawal successful");
             view.clearAmount();
             refreshScreen();
         } catch (BankingException e) {
-            // e.g. Savings accounts refuse, or not enough money
             view.showError(e.getMessage());
         } catch (SQLException e) {
             view.showError("Could not save to the database: " + e.getMessage());
@@ -90,7 +89,7 @@ public class AccountController {
     }
 
     // Checks an account is selected and the amount is a number.
-    // Returns the amount, or null (after showing an error) if something is wrong.
+    // Returns the amount, or null if something is wrong.
     private Double readAmount() {
         if (currentAccount == null) {
             view.showError("Find an account first");
