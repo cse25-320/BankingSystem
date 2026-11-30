@@ -23,12 +23,12 @@ public class IntegrationTest {
         CustomerDAO customerDAO = new CustomerDAO();
         AccountDAO accountDAO = new AccountDAO();
 
-        // 1. Start up like the real app: load saved data (this also moves the ID counters forward)
+        //Start up like the real app
         Bank bank = loadBank(customerDAO, accountDAO);
         int customersBefore = bank.getCustomers().size();
         System.out.println("Start-up: " + customersBefore + " customers loaded from the database");
 
-        // 2. Register a customer and open all three account types, saving each one
+        //Register a customer and open all three account types, saving each one
         Customer customer = bank.registerCustomer("Integration", "Test", "Plot 1, Gaborone");
         customerDAO.insert(customer);
 
@@ -39,7 +39,7 @@ public class IntegrationTest {
         ChequeAccount cheque = bank.openChequeAccount(customer, 0, "Test Employer", "Main Mall, Gaborone");
         accountDAO.insert(cheque);
 
-        // 3. Deposit, withdraw and pay interest, saving after each change
+        //Deposit, withdraw and pay interest, saving after each change
         cheque.deposit(5000.00, "Salary");
         accountDAO.saveChanges(cheque);
         cheque.withdraw(1500.00);
@@ -51,7 +51,7 @@ public class IntegrationTest {
         investment.payMonthlyInterest();
         accountDAO.saveChanges(investment);
 
-        // 4. Reload everything from the database into a brand-new Bank
+        //Reload everything from the database into a brandnew Bank
         Bank reloaded = loadBank(customerDAO, accountDAO);
 
         Account s = reloaded.findAccount(savings.getAccountNumber()).orElse(null);
@@ -80,7 +80,7 @@ public class IntegrationTest {
         }
         check("Reloaded Savings account still refuses withdrawals", refused);
 
-        // 5. Clean up so the sample data is left as it was
+        // Clean up so the sample data is left as it was
         accountDAO.delete(savings.getAccountNumber());
         accountDAO.delete(investment.getAccountNumber());
         accountDAO.delete(cheque.getAccountNumber());
